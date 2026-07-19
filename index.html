@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bernal Construction Group — Built to Last. Built to Impress.</title>
+<meta name="description" content="Elevated residential and commercial construction. Design-build, remodels, and custom projects executed with precision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;1,400&family=Anton&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#F4793A;
+  --orange-soft:#FBC9B0;
+  --ink:#141210;
+  --ink-2:#1E1B18;
+  --paper:#FAF6F1;
+  --line:rgba(20,18,16,.14);
+  --line-light:rgba(250,246,241,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--orange);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;padding:16px 30px;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--orange);transition:.25s;cursor:pointer}
+.btn:hover{background:transparent;color:var(--orange)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.ghost.on-dark{color:var(--paper);border-color:var(--paper)}
+.btn.ghost.on-dark:hover{background:var(--paper);color:var(--ink)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,246,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:'Anton',sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:34px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.nav-links a{position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--orange);transition:.25s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-size:13px;padding:12px 22px}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* HERO */
+.hero{padding:150px 0 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(64px,12.5vw,190px);color:var(--ink)}
+.hero h1 .accent{color:var(--orange)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero-sub{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between;margin:36px 0 56px}
+.hero-sub p{max-width:440px;font-size:18px;color:rgba(20,18,16,.75)}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.hero-band{background:var(--ink);color:var(--paper);overflow:hidden;border-top:4px solid var(--orange)}
+.marquee{display:flex;gap:0;white-space:nowrap;animation:scroll 28s linear infinite;padding:16px 0;font-family:'Anton',sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.06em}
+.marquee span{padding:0 26px;display:flex;align-items:center;gap:26px}
+.marquee .dot{color:var(--orange)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{background:var(--ink);color:var(--paper);padding:90px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-light);border:1px solid var(--line-light)}
+.stat{background:var(--ink);padding:40px 32px}
+.stat .num{font-family:'Anton',sans-serif;font-size:clamp(44px,5vw,72px);color:var(--orange);line-height:1}
+.stat .lbl{margin-top:10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,246,241,.6)}
+@media(max-width:860px){.stats-grid{grid-template-columns:1fr 1fr}}
+
+/* SECTION HEADERS */
+section{padding:110px 0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:64px}
+.sec-head h2{font-size:clamp(42px,6.5vw,92px)}
+.sec-head p{max-width:380px;color:rgba(20,18,16,.7)}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc{background:var(--paper);padding:44px 36px;position:relative;transition:.3s}
+.svc:hover{background:var(--ink);color:var(--paper)}
+.svc:hover .svc-num{color:var(--orange)}
+.svc:hover p{color:rgba(250,246,241,.7)}
+.svc-num{font-family:'Anton',sans-serif;font-size:15px;color:var(--orange);letter-spacing:.1em}
+.svc h3{font-size:26px;margin:18px 0 14px}
+.svc p{font-size:15px;color:rgba(20,18,16,.7);transition:.3s}
+@media(max-width:860px){.svc-grid{grid-template-columns:1fr}}
+
+/* PROJECTS */
+.projects{background:var(--ink);color:var(--paper)}
+.projects .sec-head p{color:rgba(250,246,241,.65)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.proj{position:relative;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:flex-end;border:1px solid var(--line-light)}
+.proj.wide{grid-column:span 2;aspect-ratio:21/9}
+.proj-bg{position:absolute;inset:0;transition:transform .6s}
+.proj:hover .proj-bg{transform:scale(1.04)}
+.proj-info{position:relative;z-index:2;padding:28px 32px;width:100%;background:linear-gradient(transparent,rgba(20,18,16,.88))}
+.proj-info .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.proj-info h3{font-size:clamp(22px,2.6vw,34px);margin-top:6px}
+@media(max-width:860px){.proj-grid{grid-template-columns:1fr}.proj.wide{grid-column:span 1;aspect-ratio:4/3}}
+
+/* PROCESS */
+.process ol{list-style:none;counter-reset:step}
+.step{display:grid;grid-template-columns:120px 1fr 1.2fr;gap:32px;padding:38px 0;border-top:1px solid var(--line);align-items:baseline}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step-num{font-family:'Anton',sans-serif;font-size:52px;color:transparent;-webkit-text-stroke:1.5px var(--orange)}
+.step h3{font-size:30px}
+.step p{color:rgba(20,18,16,.7)}
+@media(max-width:860px){.step{grid-template-columns:1fr;gap:10px}}
+
+/* QUOTE */
+.quote{background:var(--orange);color:var(--ink);text-align:center}
+.quote blockquote{font-family:'Anton',sans-serif;font-size:clamp(30px,4.6vw,58px);text-transform:uppercase;line-height:1.05;max-width:980px;margin:0 auto}
+.quote cite{display:block;margin-top:30px;font-family:'Archivo',sans-serif;font-style:normal;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+
+/* CTA */
+.cta{background:var(--ink);color:var(--paper);text-align:center;padding:130px 0}
+.cta h2{font-size:clamp(52px,9vw,140px)}
+.cta h2 .accent{color:var(--orange)}
+.cta p{margin:26px auto 44px;max-width:460px;color:rgba(250,246,241,.65)}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--paper);border-top:1px solid var(--line-light);padding:64px 0 36px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
+.foot-grid h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
+.foot-grid ul{list-style:none;display:grid;gap:10px;font-size:14px;color:rgba(250,246,241,.7)}
+.foot-grid a:hover{color:var(--orange)}
+.foot-bottom{border-top:1px solid var(--line-light);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:rgba(250,246,241,.45);letter-spacing:.08em}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">Bernal<span>.</span>Construction</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn nav-cta" href="#contact">Get a Quote</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Licensed &amp; Insured · Design-Build · Est. 2012</p>
+    <h1>We Build<br><span class="accent">Elevated</span><br><span class="outline">Spaces</span></h1>
+    <div class="hero-sub">
+      <p>Bernal Construction Group delivers residential and commercial projects with architectural precision, honest timelines, and craftsmanship that outlasts trends.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">Start Your Project</a>
+        <a class="btn ghost" href="#projects">See Our Work</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-band">
+    <div class="marquee" aria-hidden="true">
+      <span>Custom Homes <b class="dot">●</b></span><span>Full Remodels <b class="dot">●</b></span><span>Commercial Build-Outs <b class="dot">●</b></span><span>Additions <b class="dot">●</b></span><span>Concrete &amp; Masonry <b class="dot">●</b></span><span>Roofing <b class="dot">●</b></span>
+      <span>Custom Homes <b class="dot">●</b></span><span>Full Remodels <b class="dot">●</b></span><span>Commercial Build-Outs <b class="dot">●</b></span><span>Additions <b class="dot">●</b></span><span>Concrete &amp; Masonry <b class="dot">●</b></span><span>Roofing <b class="dot">●</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><div class="num">240+</div><div class="lbl">Projects Delivered</div></div>
+    <div class="stat"><div class="num">13</div><div class="lbl">Years in Business</div></div>
+    <div class="stat"><div class="num">98%</div><div class="lbl">Client Referral Rate</div></div>
+    <div class="stat"><div class="num">A+</div><div class="lbl">BBB Accredited</div></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">What We Do</p><h2>Services</h2></div>
+      <p>From ground-up builds to precision remodels — one accountable team, start to finish.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><div class="svc-num">/01</div><h3>Custom Homes</h3><p>Ground-up construction tailored to your lot, lifestyle, and budget — managed under one roof from permits to punch list.</p></div>
+      <div class="svc"><div class="svc-num">/02</div><h3>Full Remodels</h3><p>Kitchens, baths, and whole-home transformations executed with dust control, daily communication, and clean handoffs.</p></div>
+      <div class="svc"><div class="svc-num">/03</div><h3>Commercial Build-Outs</h3><p>Tenant improvements and retail spaces delivered on aggressive schedules without sacrificing finish quality.</p></div>
+      <div class="svc"><div class="svc-num">/04</div><h3>Additions &amp; ADUs</h3><p>Seamless square footage — second stories, in-law suites, and detached units that match your home's character.</p></div>
+      <div class="svc"><div class="svc-num">/05</div><h3>Concrete &amp; Masonry</h3><p>Foundations, driveways, retaining walls, and hardscape with structural integrity you can see in the lines.</p></div>
+      <div class="svc"><div class="svc-num">/06</div><h3>Roofing &amp; Exteriors</h3><p>Roofing, siding, and envelope work that protects your investment through every season.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Portfolio</p><h2>Selected Work</h2></div>
+      <p>A sample of recent builds. Every project photographed as-delivered — no staging, no filters.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj wide">
+        <div class="proj-bg" style="background:linear-gradient(135deg,#2b2620,#4a3c2e 50%,#6b5138)"></div>
+        <div class="proj-info"><span class="tag">Custom Home · 4,200 sq ft</span><h3>Hillcrest Modern Residence</h3></div>
+      </div>
+      <div class="proj">
+        <div class="proj-bg" style="background:linear-gradient(160deg,#3a3632,#F4793A22 120%),linear-gradient(20deg,#26221e,#57493a)"></div>
+        <div class="proj-info"><span class="tag">Full Remodel</span><h3>Oakwood Kitchen &amp; Living</h3></div>
+      </div>
+      <div class="proj">
+        <div class="proj-bg" style="background:linear-gradient(200deg,#1f1c19,#3d342b 60%,#8a6a4b)"></div>
+        <div class="proj-info"><span class="tag">Commercial</span><h3>Main Street Retail Build-Out</h3></div>
+      </div>
+      <div class="proj">
+        <div class="proj-bg" style="background:linear-gradient(145deg,#332e28,#5c4a37)"></div>
+        <div class="proj-info"><span class="tag">Addition · ADU</span><h3>Riverside Guest Suite</h3></div>
+      </div>
+      <div class="proj">
+        <div class="proj-bg" style="background:linear-gradient(125deg,#211e1b,#46617a 140%)"></div>
+        <div class="proj-info"><span class="tag">Exterior · Roofing</span><h3>Summit Ridge Envelope</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">How We Work</p><h2>The Process</h2></div>
+      <p>No surprises. A fixed process with clear milestones and a single point of contact.</p>
+    </div>
+    <ol>
+      <li class="step"><div class="step-num">01</div><h3>Consult</h3><p>A free on-site walkthrough. We listen first — goals, budget, constraints — then tell you honestly what's possible.</p></li>
+      <li class="step"><div class="step-num">02</div><h3>Design &amp; Bid</h3><p>Detailed scope, transparent line-item pricing, and a realistic schedule. What we quote is what you pay.</p></li>
+      <li class="step"><div class="step-num">03</div><h3>Build</h3><p>Licensed crews, daily site logs, and weekly walkthroughs. Your project manager is one call away, always.</p></li>
+      <li class="step"><div class="step-num">04</div><h3>Deliver</h3><p>A zero-item punch list, full warranty documentation, and a space we'd be proud to put our name on.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>"They finished early, on budget, and the craftsmanship stops people at the door. This is what hiring professionals feels like."</blockquote>
+    <cite>— The Martinez Family · Hillcrest Residence</cite>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center">Free Estimates · Response Within 24 Hours</p>
+    <h2>Let's Build<br><span class="accent">Yours</span></h2>
+    <p>Tell us about your project and we'll schedule a free on-site consultation this week.</p>
+    <div class="cta-actions">
+      <a class="btn" href="tel:+15555550123">Call (555) 555-0123</a>
+      <a class="btn ghost on-dark" href="mailto:hello@bernalconstruction.com">Email Us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="color:#FAF6F1">Bernal<span>.</span>Construction</a>
+        <p style="margin-top:16px;font-size:14px;color:rgba(250,246,241,.55);max-width:280px">Elevated residential &amp; commercial construction. Licensed, bonded, and insured.</p>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li></ul></div>
+      <div><h4>Connect</h4><ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">Google Reviews</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+15555550123">(555) 555-0123</a></li><li><a href="mailto:hello@bernalconstruction.com">hello@bernalconstruction.com</a></li><li>Mon–Sat · 7am–6pm</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Bernal Construction Group. All rights reserved.</span>
+      <span>Lic. #000000 · Bonded &amp; Insured</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
