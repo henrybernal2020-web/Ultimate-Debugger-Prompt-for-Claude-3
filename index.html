@@ -3,275 +3,397 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bernal Construction Group — Built to Last. Built to Impress.</title>
-<meta name="description" content="Elevated residential and commercial construction. Design-build, remodels, and custom projects executed with precision.">
+<title>Bernal Construction Group — Building What Matters</title>
+<meta name="description" content="An elevated design-build construction firm. Custom homes, commercial build-outs, and remodels delivered with world-class craftsmanship.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;1,400&family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --orange:#F4793A;
-  --orange-soft:#FBC9B0;
-  --ink:#141210;
-  --ink-2:#1E1B18;
-  --paper:#FAF6F1;
-  --line:rgba(20,18,16,.14);
-  --line-light:rgba(250,246,241,.16);
+  --ink:#12100E;
+  --ink-2:#1C1917;
+  --paper:#F7F4EF;
+  --white:#FFFFFF;
+  --orange:#E8622C;
+  --sand:#C9B99F;
+  --line:rgba(18,16,14,.12);
+  --line-dark:rgba(247,244,239,.14);
+  --muted:rgba(18,16,14,.62);
+  --muted-dark:rgba(247,244,239,.6);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Archivo',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.display{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
-img,svg{max-width:100%;display:block}
+body{font-family:'Inter',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--orange);display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:34px;height:2px;background:var(--orange)}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;padding:16px 30px;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--orange);transition:.25s;cursor:pointer}
-.btn:hover{background:transparent;color:var(--orange)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--paper)}
-.btn.ghost.on-dark{color:var(--paper);border-color:var(--paper)}
-.btn.ghost.on-dark:hover{background:var(--paper);color:var(--ink)}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--orange);margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:40px;height:1px;background:var(--orange)}
+.kicker.center{justify-content:center}
+.kicker.center::after{content:"";width:40px;height:1px;background:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 34px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);color:var(--ink);background:transparent;transition:.3s;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn .arr{transition:transform .3s}
+.btn:hover .arr{transform:translateX(5px)}
+.btn.solid{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.btn.on-dark{border-color:rgba(247,244,239,.4);color:var(--paper)}
+.btn.on-dark:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,246,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px}
-.logo{font-family:'Anton',sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
-.logo span{color:var(--orange)}
-.nav-links{display:flex;gap:34px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.nav-links a{position:relative;padding:4px 0}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--orange);transition:.25s}
-.nav-links a:hover::after{width:100%}
-.nav-cta{font-size:13px;padding:12px 22px}
-@media(max-width:860px){.nav-links{display:none}}
+nav{position:fixed;inset:0 0 auto;z-index:90;transition:.35s;padding:0}
+nav .bar{display:flex;align-items:center;justify-content:space-between;height:88px;transition:.35s}
+nav.scrolled{background:rgba(247,244,239,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.scrolled .bar{height:68px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.logo .mark{width:34px;height:34px;background:var(--orange);display:grid;place-items:center;color:#fff;font-family:'Fraunces',serif;font-size:19px}
+.nav-links{display:flex;gap:38px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.nav-links a{opacity:.75;transition:.25s;position:relative;padding:6px 0}
+.nav-links a:hover{opacity:1;color:var(--orange)}
+.nav-cta{font-size:12px;padding:13px 24px}
+@media(max-width:900px){.nav-links{display:none}}
 
 /* HERO */
-.hero{padding:150px 0 0;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(64px,12.5vw,190px);color:var(--ink)}
-.hero h1 .accent{color:var(--orange)}
-.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
-.hero-sub{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between;margin:36px 0 56px}
-.hero-sub p{max-width:440px;font-size:18px;color:rgba(20,18,16,.75)}
-.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
-.hero-band{background:var(--ink);color:var(--paper);overflow:hidden;border-top:4px solid var(--orange)}
-.marquee{display:flex;gap:0;white-space:nowrap;animation:scroll 28s linear infinite;padding:16px 0;font-family:'Anton',sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.06em}
-.marquee span{padding:0 26px;display:flex;align-items:center;gap:26px}
-.marquee .dot{color:var(--orange)}
-@keyframes scroll{to{transform:translateX(-50%)}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--paper);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(1200px 700px at 78% 18%,rgba(232,98,44,.22),transparent 60%),
+  linear-gradient(180deg,rgba(18,16,14,.30),rgba(18,16,14,.9) 84%),
+  linear-gradient(115deg,#26211c,#3a322a 34%,#57483a 62%,#7a654d);
+}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(247,244,239,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(247,244,239,.05) 1px,transparent 1px);background-size:90px 90px;mask-image:linear-gradient(180deg,#000 30%,transparent 90%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding-bottom:72px}
+.hero h1{font-size:clamp(52px,7.6vw,118px);font-weight:300;max-width:14ch}
+.hero h1 em{font-style:italic;color:var(--orange)}
+.hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:36px;margin-top:44px}
+.hero-row p{max-width:470px;font-size:17px;color:var(--muted-dark)}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:44px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line-dark);flex-wrap:wrap;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-dark)}
+.hero-meta b{color:var(--paper);font-weight:600}
+
+/* TRUST BAR */
+.trust{background:var(--ink);color:var(--paper);border-top:1px solid var(--line-dark);padding:26px 0}
+.trust .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-dark)}
+.trust span{display:flex;align-items:center;gap:10px}
+.trust .d{color:var(--orange)}
+
+/* INTRO */
+.intro{padding:140px 0}
+.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:start}
+.intro h2{font-size:clamp(34px,4vw,58px);font-weight:300}
+.intro h2 em{font-style:italic;color:var(--orange)}
+.intro-right p{color:var(--muted);margin-bottom:22px;font-size:17px}
+.sig{font-family:'Fraunces',serif;font-style:italic;font-size:22px;margin-top:34px}
+.sig small{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+@media(max-width:900px){.intro-grid{grid-template-columns:1fr;gap:36px}}
 
 /* STATS */
-.stats{background:var(--ink);color:var(--paper);padding:90px 0}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-light);border:1px solid var(--line-light)}
-.stat{background:var(--ink);padding:40px 32px}
-.stat .num{font-family:'Anton',sans-serif;font-size:clamp(44px,5vw,72px);color:var(--orange);line-height:1}
-.stat .lbl{margin-top:10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,246,241,.6)}
-@media(max-width:860px){.stats-grid{grid-template-columns:1fr 1fr}}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:56px 32px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat .num{font-family:'Fraunces',serif;font-size:clamp(46px,4.6vw,72px);font-weight:300;line-height:1}
+.stat .num sup{font-size:.45em;color:var(--orange)}
+.stat .lbl{margin-top:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}}
 
-/* SECTION HEADERS */
-section{padding:110px 0}
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:64px}
-.sec-head h2{font-size:clamp(42px,6.5vw,92px)}
-.sec-head p{max-width:380px;color:rgba(20,18,16,.7)}
-
-/* SERVICES */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.svc{background:var(--paper);padding:44px 36px;position:relative;transition:.3s}
-.svc:hover{background:var(--ink);color:var(--paper)}
-.svc:hover .svc-num{color:var(--orange)}
-.svc:hover p{color:rgba(250,246,241,.7)}
-.svc-num{font-family:'Anton',sans-serif;font-size:15px;color:var(--orange);letter-spacing:.1em}
-.svc h3{font-size:26px;margin:18px 0 14px}
-.svc p{font-size:15px;color:rgba(20,18,16,.7);transition:.3s}
-@media(max-width:860px){.svc-grid{grid-template-columns:1fr}}
+/* SECTORS / SERVICES */
+.sectors{padding:140px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:70px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(36px,4.6vw,64px);font-weight:300}
+.sec-head h2 em{font-style:italic;color:var(--orange)}
+.sec-head p{max-width:400px;color:var(--muted)}
+.svc-list{border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:90px 1fr 1.1fr 60px;gap:34px;align-items:center;padding:40px 0;border-bottom:1px solid var(--line);transition:.3s;position:relative}
+.svc:hover{padding-left:18px}
+.svc:hover h3{color:var(--orange)}
+.svc .n{font-family:'Fraunces',serif;font-size:15px;color:var(--muted)}
+.svc h3{font-size:clamp(24px,2.6vw,36px);font-weight:400;transition:.3s}
+.svc p{color:var(--muted);font-size:15px}
+.svc .go{font-size:24px;color:var(--orange);justify-self:end;transition:transform .3s}
+.svc:hover .go{transform:translateX(6px)}
+@media(max-width:900px){.svc{grid-template-columns:1fr;gap:8px}.svc .n,.svc .go{display:none}}
 
 /* PROJECTS */
-.projects{background:var(--ink);color:var(--paper)}
-.projects .sec-head p{color:rgba(250,246,241,.65)}
-.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.proj{position:relative;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:flex-end;border:1px solid var(--line-light)}
-.proj.wide{grid-column:span 2;aspect-ratio:21/9}
-.proj-bg{position:absolute;inset:0;transition:transform .6s}
-.proj:hover .proj-bg{transform:scale(1.04)}
-.proj-info{position:relative;z-index:2;padding:28px 32px;width:100%;background:linear-gradient(transparent,rgba(20,18,16,.88))}
-.proj-info .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:600}
-.proj-info h3{font-size:clamp(22px,2.6vw,34px);margin-top:6px}
-@media(max-width:860px){.proj-grid{grid-template-columns:1fr}.proj.wide{grid-column:span 1;aspect-ratio:4/3}}
+.projects{background:var(--ink);color:var(--paper);padding:140px 0}
+.projects .sec-head p{color:var(--muted-dark)}
+.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:26px}
+.proj{position:relative;overflow:hidden;display:flex;align-items:flex-end;min-height:420px;border:1px solid var(--line-dark)}
+.p-a{grid-column:span 7}
+.p-b{grid-column:span 5}
+.p-c{grid-column:span 5}
+.p-d{grid-column:span 7}
+.p-e{grid-column:span 12;min-height:480px}
+.proj-bg{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.proj:hover .proj-bg{transform:scale(1.05)}
+.proj-info{position:relative;z-index:2;width:100%;padding:30px 34px;background:linear-gradient(transparent,rgba(18,16,14,.9));display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.proj-info .tag{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.proj-info h3{font-size:clamp(22px,2.4vw,34px);font-weight:400;margin-top:8px}
+.proj-info .loc{font-size:12px;color:var(--muted-dark);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.proj-more{text-align:center;margin-top:64px}
+@media(max-width:900px){.proj-grid{grid-template-columns:1fr}.proj{grid-column:span 1 !important;min-height:340px}}
 
 /* PROCESS */
-.process ol{list-style:none;counter-reset:step}
-.step{display:grid;grid-template-columns:120px 1fr 1.2fr;gap:32px;padding:38px 0;border-top:1px solid var(--line);align-items:baseline}
-.step:last-child{border-bottom:1px solid var(--line)}
-.step-num{font-family:'Anton',sans-serif;font-size:52px;color:transparent;-webkit-text-stroke:1.5px var(--orange)}
-.step h3{font-size:30px}
-.step p{color:rgba(20,18,16,.7)}
-@media(max-width:860px){.step{grid-template-columns:1fr;gap:10px}}
+.process{padding:140px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--paper);padding:46px 34px;min-height:300px;display:flex;flex-direction:column;transition:.3s}
+.step:hover{background:var(--white)}
+.step .n{font-family:'Fraunces',serif;font-size:52px;font-weight:300;color:var(--orange);line-height:1}
+.step h3{font-size:24px;margin:26px 0 12px;font-weight:400}
+.step p{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
 
-/* QUOTE */
-.quote{background:var(--orange);color:var(--ink);text-align:center}
-.quote blockquote{font-family:'Anton',sans-serif;font-size:clamp(30px,4.6vw,58px);text-transform:uppercase;line-height:1.05;max-width:980px;margin:0 auto}
-.quote cite{display:block;margin-top:30px;font-family:'Archivo',sans-serif;font-style:normal;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+/* SAFETY / VALUES */
+.values{background:var(--ink-2);color:var(--paper);padding:140px 0}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.values h2{font-size:clamp(34px,4.2vw,58px);font-weight:300}
+.values h2 em{font-style:italic;color:var(--orange)}
+.values p.lead{color:var(--muted-dark);margin-top:24px;font-size:17px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark)}
+.badge{background:var(--ink-2);padding:34px 30px}
+.badge .t{font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px}
+.badge .t::before{content:"";width:8px;height:8px;background:var(--orange)}
+.badge p{font-size:13px;color:var(--muted-dark);margin-top:10px}
+@media(max-width:900px){.values-grid{grid-template-columns:1fr;gap:44px}}
+
+/* TESTIMONIALS */
+.quotes{padding:140px 0}
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.q{border:1px solid var(--line);padding:44px 38px;background:var(--white);display:flex;flex-direction:column;gap:26px;transition:.3s}
+.q:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(18,16,14,.18)}
+.q .mark{font-family:'Fraunces',serif;font-size:64px;line-height:.5;color:var(--orange)}
+.q p{font-size:16px;color:rgba(18,16,14,.8);flex:1}
+.q .who{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.q .who small{display:block;color:var(--muted);font-weight:400;margin-top:4px;letter-spacing:.08em}
+@media(max-width:900px){.quote-grid{grid-template-columns:1fr}}
 
 /* CTA */
-.cta{background:var(--ink);color:var(--paper);text-align:center;padding:130px 0}
-.cta h2{font-size:clamp(52px,9vw,140px)}
-.cta h2 .accent{color:var(--orange)}
-.cta p{margin:26px auto 44px;max-width:460px;color:rgba(250,246,241,.65)}
-.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta{background:var(--orange);color:#fff;padding:150px 0;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{font-size:clamp(44px,7vw,104px);font-weight:300}
+.cta h2 em{font-style:italic}
+.cta p{max-width:480px;margin:26px auto 46px;color:rgba(255,255,255,.85);font-size:17px}
+.cta .btn{border-color:#fff;color:#fff}
+.cta .btn:hover{background:#fff;color:var(--orange)}
+.cta .btn.fill{background:var(--ink);border-color:var(--ink)}
+.cta .btn.fill:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.cta-actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 
 /* FOOTER */
-footer{background:var(--ink);color:var(--paper);border-top:1px solid var(--line-light);padding:64px 0 36px}
-.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
-.foot-grid h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
-.foot-grid ul{list-style:none;display:grid;gap:10px;font-size:14px;color:rgba(250,246,241,.7)}
-.foot-grid a:hover{color:var(--orange)}
-.foot-bottom{border-top:1px solid var(--line-light);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:rgba(250,246,241,.45);letter-spacing:.08em}
-@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+footer{background:var(--ink);color:var(--paper);padding:90px 0 40px}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:64px;border-bottom:1px solid var(--line-dark)}
+.foot-top h4{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);margin-bottom:20px;font-weight:600}
+.foot-top ul{list-style:none;display:grid;gap:12px;font-size:14px;color:var(--muted-dark)}
+.foot-top a:hover{color:var(--orange)}
+.foot-brand p{margin-top:18px;font-size:14px;color:var(--muted-dark);max-width:300px}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:30px;font-size:12px;color:rgba(247,244,239,.4);letter-spacing:.06em}
+@media(max-width:900px){.foot-top{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap nav-inner">
-    <a class="logo" href="#top">Bernal<span>.</span>Construction</a>
+<nav id="nav">
+  <div class="wrap bar">
+    <a class="logo" href="#top" style="color:inherit"><span class="mark">B</span>Bernal <span style="color:var(--orange)">Construction</span></a>
     <div class="nav-links">
+      <a href="#about">Firm</a>
       <a href="#services">Services</a>
-      <a href="#projects">Projects</a>
+      <a href="#projects">Work</a>
       <a href="#process">Process</a>
       <a href="#contact">Contact</a>
     </div>
-    <a class="btn nav-cta" href="#contact">Get a Quote</a>
+    <a class="btn solid nav-cta" href="#contact">Start a Project</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow">Licensed &amp; Insured · Design-Build · Est. 2012</p>
-    <h1>We Build<br><span class="accent">Elevated</span><br><span class="outline">Spaces</span></h1>
-    <div class="hero-sub">
-      <p>Bernal Construction Group delivers residential and commercial projects with architectural precision, honest timelines, and craftsmanship that outlasts trends.</p>
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <p class="kicker" style="color:var(--orange)">Design · Build · Deliver</p>
+    <h1>Building what <em>matters,</em> beautifully.</h1>
+    <div class="hero-row">
+      <p>Bernal Construction Group is an elevated design-build firm delivering custom homes, commercial spaces, and transformative remodels — with the discipline of a national contractor and the care of a local craftsman.</p>
       <div class="hero-actions">
-        <a class="btn" href="#contact">Start Your Project</a>
-        <a class="btn ghost" href="#projects">See Our Work</a>
+        <a class="btn solid" href="#contact">Request a Consultation <span class="arr">→</span></a>
+        <a class="btn on-dark" href="#projects">Explore Our Work</a>
       </div>
     </div>
-  </div>
-  <div class="hero-band">
-    <div class="marquee" aria-hidden="true">
-      <span>Custom Homes <b class="dot">●</b></span><span>Full Remodels <b class="dot">●</b></span><span>Commercial Build-Outs <b class="dot">●</b></span><span>Additions <b class="dot">●</b></span><span>Concrete &amp; Masonry <b class="dot">●</b></span><span>Roofing <b class="dot">●</b></span>
-      <span>Custom Homes <b class="dot">●</b></span><span>Full Remodels <b class="dot">●</b></span><span>Commercial Build-Outs <b class="dot">●</b></span><span>Additions <b class="dot">●</b></span><span>Concrete &amp; Masonry <b class="dot">●</b></span><span>Roofing <b class="dot">●</b></span>
+    <div class="hero-meta">
+      <span><b>Est. 2012</b> · 13 Years</span>
+      <span><b>240+</b> Projects Delivered</span>
+      <span><b>Licensed</b> Bonded &amp; Insured</span>
+      <span><b>0</b> Lost-Time Incidents, 5 Yrs</span>
     </div>
   </div>
 </header>
 
-<div class="stats">
-  <div class="wrap stats-grid">
-    <div class="stat"><div class="num">240+</div><div class="lbl">Projects Delivered</div></div>
-    <div class="stat"><div class="num">13</div><div class="lbl">Years in Business</div></div>
-    <div class="stat"><div class="num">98%</div><div class="lbl">Client Referral Rate</div></div>
-    <div class="stat"><div class="num">A+</div><div class="lbl">BBB Accredited</div></div>
+<div class="trust">
+  <div class="wrap">
+    <span><b class="d">◆</b> BBB A+ Accredited</span>
+    <span><b class="d">◆</b> EPA Lead-Safe Certified</span>
+    <span><b class="d">◆</b> OSHA 30 Supervised Sites</span>
+    <span><b class="d">◆</b> LEED-Informed Building</span>
+    <span><b class="d">◆</b> 2-Year Workmanship Warranty</span>
   </div>
 </div>
 
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">What We Do</p><h2>Services</h2></div>
-      <p>From ground-up builds to precision remodels — one accountable team, start to finish.</p>
+<section class="intro" id="about">
+  <div class="wrap intro-grid">
+    <div class="rv">
+      <p class="kicker">The Firm</p>
+      <h2>A builder's discipline. An architect's <em>eye.</em></h2>
     </div>
-    <div class="svc-grid">
-      <div class="svc"><div class="svc-num">/01</div><h3>Custom Homes</h3><p>Ground-up construction tailored to your lot, lifestyle, and budget — managed under one roof from permits to punch list.</p></div>
-      <div class="svc"><div class="svc-num">/02</div><h3>Full Remodels</h3><p>Kitchens, baths, and whole-home transformations executed with dust control, daily communication, and clean handoffs.</p></div>
-      <div class="svc"><div class="svc-num">/03</div><h3>Commercial Build-Outs</h3><p>Tenant improvements and retail spaces delivered on aggressive schedules without sacrificing finish quality.</p></div>
-      <div class="svc"><div class="svc-num">/04</div><h3>Additions &amp; ADUs</h3><p>Seamless square footage — second stories, in-law suites, and detached units that match your home's character.</p></div>
-      <div class="svc"><div class="svc-num">/05</div><h3>Concrete &amp; Masonry</h3><p>Foundations, driveways, retaining walls, and hardscape with structural integrity you can see in the lines.</p></div>
-      <div class="svc"><div class="svc-num">/06</div><h3>Roofing &amp; Exteriors</h3><p>Roofing, siding, and envelope work that protects your investment through every season.</p></div>
+    <div class="intro-right rv">
+      <p>Great construction is quiet: schedules kept, budgets honored, details resolved before they become problems. For over a decade we've built our reputation on that quietness — and on finished spaces that speak loudly for themselves.</p>
+      <p>Every project runs through a single accountable team, from first sketch to final walkthrough. No handoffs, no finger-pointing, no surprises.</p>
+      <div class="sig">Henry Bernal<small>Founder &amp; Principal</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat rv"><div class="num">240<sup>+</sup></div><div class="lbl">Projects Delivered</div></div>
+    <div class="stat rv"><div class="num">98<sup>%</sup></div><div class="lbl">Referral &amp; Repeat Rate</div></div>
+    <div class="stat rv"><div class="num">13</div><div class="lbl">Years in Business</div></div>
+    <div class="stat rv"><div class="num">$40<sup>M</sup></div><div class="lbl">Built Value Managed</div></div>
+  </div>
+</div>
+
+<section class="sectors" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">Capabilities</p><h2>What we <em>build</em></h2></div>
+      <p>Six disciplines, one standard: work we would put our own name on — because we do.</p>
+    </div>
+    <div class="svc-list">
+      <a class="svc rv" href="#contact"><span class="n">01</span><h3>Custom Homes</h3><p>Ground-up residences tailored to lot, light, and lifestyle — managed from permit to punch list.</p><span class="go">→</span></a>
+      <a class="svc rv" href="#contact"><span class="n">02</span><h3>Full Remodels</h3><p>Kitchens, baths, and whole-home transformations with dust control and daily communication.</p><span class="go">→</span></a>
+      <a class="svc rv" href="#contact"><span class="n">03</span><h3>Commercial Build-Outs</h3><p>Tenant improvements and retail environments delivered on aggressive, honest schedules.</p><span class="go">→</span></a>
+      <a class="svc rv" href="#contact"><span class="n">04</span><h3>Additions &amp; ADUs</h3><p>Second stories, in-law suites, and detached units that match your home's character seamlessly.</p><span class="go">→</span></a>
+      <a class="svc rv" href="#contact"><span class="n">05</span><h3>Concrete &amp; Masonry</h3><p>Foundations, flatwork, and retaining structures with integrity you can read in the lines.</p><span class="go">→</span></a>
+      <a class="svc rv" href="#contact"><span class="n">06</span><h3>Roofing &amp; Exteriors</h3><p>Envelope work — roofing, siding, waterproofing — that protects the investment underneath.</p><span class="go">→</span></a>
     </div>
   </div>
 </section>
 
 <section class="projects" id="projects">
   <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">Portfolio</p><h2>Selected Work</h2></div>
-      <p>A sample of recent builds. Every project photographed as-delivered — no staging, no filters.</p>
+    <div class="sec-head rv">
+      <div><p class="kicker">Selected Work</p><h2 style="color:var(--paper)">The proof is <em>built</em></h2></div>
+      <p>Photographed as delivered. No staging, no filters — just finished work.</p>
     </div>
     <div class="proj-grid">
-      <div class="proj wide">
-        <div class="proj-bg" style="background:linear-gradient(135deg,#2b2620,#4a3c2e 50%,#6b5138)"></div>
-        <div class="proj-info"><span class="tag">Custom Home · 4,200 sq ft</span><h3>Hillcrest Modern Residence</h3></div>
+      <div class="proj p-a rv">
+        <div class="proj-bg" style="background:radial-gradient(600px 300px at 70% 20%,rgba(232,98,44,.35),transparent 60%),linear-gradient(135deg,#2b2620,#4a3c2e 50%,#6b5138)"></div>
+        <div class="proj-info"><div><span class="tag">Custom Home · 4,200 sq ft</span><h3>Hillcrest Modern Residence</h3></div><span class="loc">Completed 2025</span></div>
       </div>
-      <div class="proj">
-        <div class="proj-bg" style="background:linear-gradient(160deg,#3a3632,#F4793A22 120%),linear-gradient(20deg,#26221e,#57493a)"></div>
-        <div class="proj-info"><span class="tag">Full Remodel</span><h3>Oakwood Kitchen &amp; Living</h3></div>
+      <div class="proj p-b rv">
+        <div class="proj-bg" style="background:linear-gradient(160deg,#3a3632,#57493a 70%,#8a6a4b)"></div>
+        <div class="proj-info"><div><span class="tag">Full Remodel</span><h3>Oakwood Kitchen &amp; Living</h3></div><span class="loc">2025</span></div>
       </div>
-      <div class="proj">
-        <div class="proj-bg" style="background:linear-gradient(200deg,#1f1c19,#3d342b 60%,#8a6a4b)"></div>
-        <div class="proj-info"><span class="tag">Commercial</span><h3>Main Street Retail Build-Out</h3></div>
+      <div class="proj p-c rv">
+        <div class="proj-bg" style="background:linear-gradient(200deg,#1f1c19,#3d342b 60%,#7a5c3e)"></div>
+        <div class="proj-info"><div><span class="tag">Commercial</span><h3>Main Street Retail</h3></div><span class="loc">2024</span></div>
       </div>
-      <div class="proj">
-        <div class="proj-bg" style="background:linear-gradient(145deg,#332e28,#5c4a37)"></div>
-        <div class="proj-info"><span class="tag">Addition · ADU</span><h3>Riverside Guest Suite</h3></div>
+      <div class="proj p-d rv">
+        <div class="proj-bg" style="background:radial-gradient(500px 260px at 30% 30%,rgba(201,185,159,.28),transparent 65%),linear-gradient(145deg,#332e28,#5c4a37)"></div>
+        <div class="proj-info"><div><span class="tag">Addition · ADU</span><h3>Riverside Guest Suite</h3></div><span class="loc">2024</span></div>
       </div>
-      <div class="proj">
-        <div class="proj-bg" style="background:linear-gradient(125deg,#211e1b,#46617a 140%)"></div>
-        <div class="proj-info"><span class="tag">Exterior · Roofing</span><h3>Summit Ridge Envelope</h3></div>
+      <div class="proj p-e rv">
+        <div class="proj-bg" style="background:radial-gradient(900px 400px at 60% 10%,rgba(232,98,44,.22),transparent 60%),linear-gradient(125deg,#211e1b,#39424d 70%,#46617a)"></div>
+        <div class="proj-info"><div><span class="tag">Exterior · Envelope</span><h3>Summit Ridge Estate</h3></div><span class="loc">Completed 2023</span></div>
       </div>
     </div>
+    <div class="proj-more rv"><a class="btn on-dark" href="#contact">Request Full Portfolio <span class="arr">→</span></a></div>
   </div>
 </section>
 
 <section class="process" id="process">
   <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">How We Work</p><h2>The Process</h2></div>
-      <p>No surprises. A fixed process with clear milestones and a single point of contact.</p>
+    <div class="sec-head rv">
+      <div><p class="kicker">How We Work</p><h2>A process without <em>surprises</em></h2></div>
+      <p>Clear milestones, transparent pricing, and one point of contact from day one.</p>
     </div>
-    <ol>
-      <li class="step"><div class="step-num">01</div><h3>Consult</h3><p>A free on-site walkthrough. We listen first — goals, budget, constraints — then tell you honestly what's possible.</p></li>
-      <li class="step"><div class="step-num">02</div><h3>Design &amp; Bid</h3><p>Detailed scope, transparent line-item pricing, and a realistic schedule. What we quote is what you pay.</p></li>
-      <li class="step"><div class="step-num">03</div><h3>Build</h3><p>Licensed crews, daily site logs, and weekly walkthroughs. Your project manager is one call away, always.</p></li>
-      <li class="step"><div class="step-num">04</div><h3>Deliver</h3><p>A zero-item punch list, full warranty documentation, and a space we'd be proud to put our name on.</p></li>
-    </ol>
+    <div class="steps">
+      <div class="step rv"><span class="n">01</span><h3>Consult</h3><p>A free on-site walkthrough. We listen first — goals, budget, constraints — and tell you honestly what's possible.</p></div>
+      <div class="step rv"><span class="n">02</span><h3>Design &amp; Bid</h3><p>Detailed scope with transparent line-item pricing and a realistic schedule. What we quote is what you pay.</p></div>
+      <div class="step rv"><span class="n">03</span><h3>Build</h3><p>Licensed crews, daily site logs, weekly walkthroughs. Your project manager is one call away — always.</p></div>
+      <div class="step rv"><span class="n">04</span><h3>Deliver</h3><p>A zero-item punch list, full warranty documentation, and a space we're proud to put our name on.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="quote">
+<section class="values">
+  <div class="wrap values-grid">
+    <div class="rv">
+      <p class="kicker">Safety &amp; Standards</p>
+      <h2>Elevated means <em>accountable</em></h2>
+      <p class="lead">The best firms in the world publish their standards and live by them. So do we. Every Bernal site runs under documented safety protocols, verified subcontractors, and third-party inspection at structural milestones.</p>
+    </div>
+    <div class="badges rv">
+      <div class="badge"><div class="t">Zero Lost-Time Incidents</div><p>Five consecutive years without a lost-time safety incident across all active sites.</p></div>
+      <div class="badge"><div class="t">OSHA 30 Supervision</div><p>Every project supervised by OSHA 30–certified leadership, with weekly toolbox talks.</p></div>
+      <div class="badge"><div class="t">Written Warranty</div><p>A 2-year workmanship warranty on every project, documented and transferable.</p></div>
+      <div class="badge"><div class="t">Verified Trade Partners</div><p>Licensed, insured, background-checked subcontractors — the same trusted crews on every job.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quotes">
   <div class="wrap">
-    <blockquote>"They finished early, on budget, and the craftsmanship stops people at the door. This is what hiring professionals feels like."</blockquote>
-    <cite>— The Martinez Family · Hillcrest Residence</cite>
+    <p class="kicker center rv" style="margin-bottom:56px">What Clients Say</p>
+    <div class="quote-grid">
+      <div class="q rv"><span class="mark">“</span><p>They finished early, on budget, and the craftsmanship stops people at the door. This is what hiring true professionals feels like.</p><div class="who">The Martinez Family<small>Hillcrest Residence</small></div></div>
+      <div class="q rv"><span class="mark">“</span><p>Our build-out opened two weeks ahead of lease deadline. Communication was daily, honest, and in plain language.</p><div class="who">D. Chen<small>Main Street Retail</small></div></div>
+      <div class="q rv"><span class="mark">“</span><p>Three projects with Bernal over six years. Same crew, same standard, same result: flawless. We'll never call anyone else.</p><div class="who">R. &amp; A. Okafor<small>Riverside Guest Suite</small></div></div>
+    </div>
   </div>
 </section>
 
 <section class="cta" id="contact">
   <div class="wrap">
-    <p class="eyebrow" style="justify-content:center">Free Estimates · Response Within 24 Hours</p>
-    <h2>Let's Build<br><span class="accent">Yours</span></h2>
-    <p>Tell us about your project and we'll schedule a free on-site consultation this week.</p>
-    <div class="cta-actions">
-      <a class="btn" href="tel:+15555550123">Call (555) 555-0123</a>
-      <a class="btn ghost on-dark" href="mailto:hello@bernalconstruction.com">Email Us</a>
+    <p class="kicker center rv" style="color:#fff">Free Estimates · Response Within 24 Hours</p>
+    <h2 class="rv">Let's build <em>yours</em></h2>
+    <p class="rv">Tell us about your project and we'll schedule a free on-site consultation this week.</p>
+    <div class="cta-actions rv">
+      <a class="btn fill" href="tel:+15555550123">Call (555) 555-0123</a>
+      <a class="btn" href="mailto:hello@bernalconstruction.com">Email the Firm <span class="arr">→</span></a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="logo" href="#top" style="color:#FAF6F1">Bernal<span>.</span>Construction</a>
-        <p style="margin-top:16px;font-size:14px;color:rgba(250,246,241,.55);max-width:280px">Elevated residential &amp; commercial construction. Licensed, bonded, and insured.</p>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#top"><span class="mark">B</span>Bernal <span style="color:var(--orange)">Construction</span></a>
+        <p>An elevated design-build construction firm. Licensed, bonded, and insured.</p>
       </div>
-      <div><h4>Company</h4><ul><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li></ul></div>
-      <div><h4>Connect</h4><ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">Google Reviews</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:+15555550123">(555) 555-0123</a></li><li><a href="mailto:hello@bernalconstruction.com">hello@bernalconstruction.com</a></li><li>Mon–Sat · 7am–6pm</li></ul></div>
+      <div><h4>Firm</h4><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Work</a></li><li><a href="#process">Process</a></li></ul></div>
+      <div><h4>Connect</h4><ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">Google Reviews</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+15555550123">(555) 555-0123</a></li><li><a href="mailto:hello@bernalconstruction.com">hello@bernalconstruction.com</a></li><li>Mon–Sat · 7am–6pm</li><li>Serving the Greater Metro Area</li></ul></div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Bernal Construction Group. All rights reserved.</span>
-      <span>Lic. #000000 · Bonded &amp; Insured</span>
+      <span>Lic. #000000 · Bonded &amp; Insured · Equal Opportunity Employer</span>
     </div>
   </div>
 </footer>
 
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
