@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bad Boys Construction LLC — Building What Matters</title>
+<meta name="description" content="An elevated design-build construction firm. Custom homes, commercial build-outs, and remodels delivered with world-class craftsmanship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12100E;
+  --ink-2:#1C1917;
+  --paper:#F7F4EF;
+  --white:#FFFFFF;
+  --orange:#E8622C;
+  --sand:#C9B99F;
+  --line:rgba(18,16,14,.12);
+  --line-dark:rgba(247,244,239,.14);
+  --muted:rgba(18,16,14,.62);
+  --muted-dark:rgba(247,244,239,.6);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--orange);margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:40px;height:1px;background:var(--orange)}
+.kicker.center{justify-content:center}
+.kicker.center::after{content:"";width:40px;height:1px;background:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 34px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);color:var(--ink);background:transparent;transition:.3s;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn .arr{transition:transform .3s}
+.btn:hover .arr{transform:translateX(5px)}
+.btn.solid{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.btn.on-dark{border-color:rgba(247,244,239,.4);color:var(--paper)}
+.btn.on-dark:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:90;transition:.35s;padding:0}
+nav .bar{display:flex;align-items:center;justify-content:space-between;height:88px;transition:.35s}
+nav.scrolled{background:rgba(247,244,239,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.scrolled .bar{height:68px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.logo .mark{width:34px;height:34px;background:var(--orange);display:grid;place-items:center;color:#fff;font-family:'Fraunces',serif;font-size:19px}
+.nav-links{display:flex;gap:38px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.nav-links a{opacity:.75;transition:.25s;position:relative;padding:6px 0}
+.nav-links a:hover{opacity:1;color:var(--orange)}
+.nav-cta{font-size:12px;padding:13px 24px}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--paper);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(1200px 700px at 78% 18%,rgba(232,98,44,.22),transparent 60%),
+  linear-gradient(180deg,rgba(18,16,14,.30),rgba(18,16,14,.9) 84%),
+  linear-gradient(115deg,#26211c,#3a322a 34%,#57483a 62%,#7a654d);
+}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(247,244,239,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(247,244,239,.05) 1px,transparent 1px);background-size:90px 90px;mask-image:linear-gradient(180deg,#000 30%,transparent 90%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding-bottom:72px}
+.hero h1{font-size:clamp(52px,7.6vw,118px);font-weight:300;max-width:14ch}
+.hero h1 em{font-style:italic;color:var(--orange)}
+.hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:36px;margin-top:44px}
+.hero-row p{max-width:470px;font-size:17px;color:var(--muted-dark)}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:44px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line-dark);flex-wrap:wrap;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-dark)}
+.hero-meta b{color:var(--paper);font-weight:600}
+
+/* TRUST BAR */
+.trust{background:var(--ink);color:var(--paper);border-top:1px solid var(--line-dark);padding:26px 0}
+.trust .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-dark)}
+.trust span{display:flex;align-items:center;gap:10px}
+.trust .d{color:var(--orange)}
+
+/* INTRO */
+.intro{padding:140px 0}
+.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:start}
+.intro h2{font-size:clamp(34px,4vw,58px);font-weight:300}
+.intro h2 em{font-style:italic;color:var(--orange)}
+.intro-right p{color:var(--muted);margin-bottom:22px;font-size:17px}
+.sig{font-family:'Fraunces',serif;font-style:italic;font-size:22px;margin-top:34px}
+.sig small{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+@media(max-width:900px){.intro-grid{grid-template-columns:1fr;gap:36px}}
+
+/* STATS */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:56px 32px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat .num{font-family:'Fraunces',serif;font-size:clamp(46px,4.6vw,72px);font-weight:300;line-height:1}
+.stat .num sup{font-size:.45em;color:var(--orange)}
+.stat .lbl{margin-top:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}}
+
+/* SECTORS / SERVICES */
+.sectors{padding:140px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:70px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(36px,4.6vw,64px);font-weight:300}
+.sec-head h2 em{font-style:italic;color:var(--orange)}
+.sec-head p{max-width:400px;color:var(--muted)}
+.svc-list{border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:90px 1fr 1.1fr 60px;gap:34px;align-items:center;padding:40px 0;border-bottom:1px solid var(--line);transition:.3s;position:relative}
+.svc:hover{padding-left:18px}
+.svc:hover h3{color:var(--orange)}
+.svc .n{font-family:'Fraunces',serif;font-size:15px;color:var(--muted)}
+.svc h3{font-size:clamp(24px,2.6vw,36px);font-weight:400;transition:.3s}
+.svc p{color:var(--muted);font-size:15px}
+.svc .go{font-size:24px;color:var(--orange);justify-self:end;transition:transform .3s}
+.svc:hover .go{transform:translateX(6px)}
+@media(max-width:900px){.svc{grid-template-columns:1fr;gap:8px}.svc .n,.svc .go{display:none}}
+
+/* PROJECTS */
+.projects{background:var(--ink);color:var(--paper);padding:140px 0}
+.projects .sec-head p{color:var(--muted-dark)}
+.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:26px}
+.proj{position:relative;overflow:hidden;display:flex;align-items:flex-end;min-height:420px;border:1px solid var(--line-dark)}
+.p-a{grid-column:span 7}
+.p-b{grid-column:span 5}
+.p-c{grid-column:span 5}
+.p-d{grid-column:span 7}
+.p-e{grid-column:span 12;min-height:480px}
+.proj-bg{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.proj:hover .proj-bg{transform:scale(1.05)}
+.proj-info{position:relative;z-index:2;width:100%;padding:30px 34px;background:linear-gradient(transparent,rgba(18,16,14,.9));display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.proj-info .tag{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.proj-info h3{font-size:clamp(22px,2.4vw,34px);font-weight:400;margin-top:8px}
+.proj-info .loc{font-size:12px;color:var(--muted-dark);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.proj-more{text-align:center;margin-top:64px}
+@media(max-width:900px){.proj-grid{grid-template-columns:1fr}.proj{grid-column:span 1 !important;min-height:340px}}
+
+/* PROCESS */
+.process{padding:140px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--paper);padding:46px 34px;min-height:300px;display:flex;flex-direction:column;transition:.3s}
+.step:hover{background:var(--white)}
+.step .n{font-family:'Fraunces',serif;font-size:52px;font-weight:300;color:var(--orange);line-height:1}
+.step h3{font-size:24px;margin:26px 0 12px;font-weight:400}
+.step p{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+
+/* SAFETY / VALUES */
+.values{background:var(--ink-2);color:var(--paper);padding:140px 0}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.values h2{font-size:clamp(34px,4.2vw,58px);font-weight:300}
+.values h2 em{font-style:italic;color:var(--orange)}
+.values p.lead{color:var(--muted-dark);margin-top:24px;font-size:17px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark)}
+.badge{background:var(--ink-2);padding:34px 30px}
+.badge .t{font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px}
+.badge .t::before{content:"";width:8px;height:8px;background:var(--orange)}
+.badge p{font-size:13px;color:var(--muted-dark);margin-top:10px}
+@media(max-width:900px){.values-grid{grid-template-columns:1fr;gap:44px}}
+
+/* TESTIMONIALS */
+.quotes{padding:140px 0}
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.q{border:1px solid var(--line);padding:44px 38px;background:var(--white);display:flex;flex-direction:column;gap:26px;transition:.3s}
+.q:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(18,16,14,.18)}
+.q .mark{font-family:'Fraunces',serif;font-size:64px;line-height:.5;color:var(--orange)}
+.q p{font-size:16px;color:rgba(18,16,14,.8);flex:1}
+.q .who{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.q .who small{display:block;color:var(--muted);font-weight:400;margin-top:4px;letter-spacing:.08em}
+@media(max-width:900px){.quote-grid{grid-template-columns:1fr}}
+
+/* CTA */
+.cta{background:var(--orange);color:#fff;padding:150px 0;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{font-size:clamp(44px,7vw,104px);font-weight:300}
+.cta h2 em{font-style:italic}
+.cta p{max-width:480px;margin:26px auto 46px;color:rgba(255,255,255,.85);font-size:17px}
+.cta .btn{border-color:#fff;color:#fff}
+.cta .btn:hover{background:#fff;color:var(--orange)}
+.cta .btn.fill{background:var(--ink);border-color:var(--ink)}
+.cta .btn.fill:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.cta-actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--paper);padding:90px 0 40px}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:64px;border-bottom:1px solid var(--line-dark)}
+.foot-top h4{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);margin-bottom:20px;font-weight:600}
+.foot-top ul{list-style:none;display:grid;gap:12px;font-size:14px;color:var(--muted-dark)}
+.foot-top a:hover{color:var(--orange)}
+.foot-brand p{margin-top:18px;font-size:14px;color:var(--muted-dark);max-width:300px}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:30px;font-size:12px;color:rgba(247,244,239,.4);letter-spacing:.06em}
+@media(max-width:900px){.foot-top{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap bar">
+    <a class="logo" href="#top" style="color:inherit"><span class="mark">B</span>Bad Boys <span style="color:var(--orange)">Construction</span></a>
+    <div class="nav-links">
+      <a href="#about">Firm</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn solid nav-cta" href="#contact">Start a Project</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <p class="kicker" style="color:var(--orange)">Design · Build · Deliver</p>
+    <h1>Building what <em>matters,</em> beautifully.</h1>
+    <div class="hero-row">
+      <p>Bad Boys Construction LLC is an elevated design-build firm delivering custom homes, commercial spaces, and transformative remodels — with the discipline of a national contractor and the care of a local craftsman.</p>
+      <div class="hero-actions">
+        <a class="btn solid" href="#contact">Request a Consultation <span class="arr">→</span></a>
+        <a class="btn on-dark" href="#projects">Explore Our Work</a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span><b>Est. 2012</b> · 13 Years</span>
+      <span><b>240+</b> Projects Delivered</span>
+      <span><b>Licensed</b> Bonded &amp; Insured</span>
+      <span><b>0</b> Lost-Time Incidents, 5 Yrs</span>
+    </div>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="wrap">
+    <span><b class="d">◆</b> BBB A+ Accredited</span>
+    <span><b class="d">◆</b> EPA Lead-Safe Certified</span>
+    <span><b class="d">◆</b> OSHA 30 Supervised Sites</span>
+    <span><b class="d">◆</b> LEED-Informed Building</span>
+    <span><b class="d">◆</b> 2-Year Workmanship Warranty</span>
+  </div>
+</div>
+
+<section class="intro" id="about">
+  <div class="wrap intro-grid">
+    <div class="rv">
+      <p class="kicker">The Firm</p>
+      <h2>A builder's discipline. An architect's <em>eye.</em></h2>
+    </div>
+    <div class="intro-right rv">
+      <p>Great construction is quiet: schedules kept, budgets honored, details resolved before they become problems. For over a decade we've built our reputation on that quietness — and on finished spaces that speak loudly for themselves.</p>
+      <p>Every project runs through a single accountable team, from first sketch to final walkthrough. No handoffs, no finger-pointing, no surprises.</p>
+      <div class="sig">Henry Bernal<small>Founder &amp; Principal</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat rv"><div class="num">240<sup>+</sup></div><div class="lbl">Projects Delivered</div></div>
+    <div class="stat rv"><div class="num">98<sup>%</sup></div><div class="lbl">Referral &amp; Repeat Rate</div></div>
+    <div class="stat rv"><div class="num">13</div><div class="lbl">Years in Business</div></div>
+    <div class="stat rv"><div class="num">$40<sup>M</sup></div><div class="lbl">Built Value Managed</div></div>
+  </div>
+</div>
+
+<section class="sectors" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">Capabilities</p><h2>What we <em>build</em></h2></div>
+      <p>Six disciplines, one standard: work we would put our own name on — because we do.</p>
+    </div>
+    <div class="svc-list">
+      <a class="svc rv" href="#contact"><span class="n">01</span><h3>Custom Homes</h3><p>Ground-up residences tailored to lot, light, and lifestyle — managed from permit to punch list.</p><span class="go">→</span></a>
+      <a class="svc rv" href="#contact"><span class="n">02</span><h3>Full Remodels</h3><p>Kitchens, baths, and whole-home transformations with dust control and daily communication.</p><span class="go">→</span></a>
+      <a class="svc rv" href="#contact"><span class="n">03</span><h3>Commercial Build-Outs</h3><p>Tenant improvements and retail environments delivered on aggressive, honest schedules.</p><span class="go">→</span></a>
+      <a class="svc rv" href="#contact"><span class="n">04</span><h3>Additions &amp; ADUs</h3><p>Second stories, in-law suites, and detached units that match your home's character seamlessly.</p><span class="go">→</span></a>
+      <a class="svc rv" href="#contact"><span class="n">05</span><h3>Concrete &amp; Masonry</h3><p>Foundations, flatwork, and retaining structures with integrity you can read in the lines.</p><span class="go">→</span></a>
+      <a class="svc rv" href="#contact"><span class="n">06</span><h3>Roofing &amp; Exteriors</h3><p>Envelope work — roofing, siding, waterproofing — that protects the investment underneath.</p><span class="go">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">Selected Work</p><h2 style="color:var(--paper)">The proof is <em>built</em></h2></div>
+      <p>Photographed as delivered. No staging, no filters — just finished work.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj p-a rv">
+        <div class="proj-bg" style="background:radial-gradient(600px 300px at 70% 20%,rgba(232,98,44,.35),transparent 60%),linear-gradient(135deg,#2b2620,#4a3c2e 50%,#6b5138)"></div>
+        <div class="proj-info"><div><span class="tag">Custom Home · 4,200 sq ft</span><h3>Hillcrest Modern Residence</h3></div><span class="loc">Completed 2025</span></div>
+      </div>
+      <div class="proj p-b rv">
+        <div class="proj-bg" style="background:linear-gradient(160deg,#3a3632,#57493a 70%,#8a6a4b)"></div>
+        <div class="proj-info"><div><span class="tag">Full Remodel</span><h3>Oakwood Kitchen &amp; Living</h3></div><span class="loc">2025</span></div>
+      </div>
+      <div class="proj p-c rv">
+        <div class="proj-bg" style="background:linear-gradient(200deg,#1f1c19,#3d342b 60%,#7a5c3e)"></div>
+        <div class="proj-info"><div><span class="tag">Commercial</span><h3>Main Street Retail</h3></div><span class="loc">2024</span></div>
+      </div>
+      <div class="proj p-d rv">
+        <div class="proj-bg" style="background:radial-gradient(500px 260px at 30% 30%,rgba(201,185,159,.28),transparent 65%),linear-gradient(145deg,#332e28,#5c4a37)"></div>
+        <div class="proj-info"><div><span class="tag">Addition · ADU</span><h3>Riverside Guest Suite</h3></div><span class="loc">2024</span></div>
+      </div>
+      <div class="proj p-e rv">
+        <div class="proj-bg" style="background:radial-gradient(900px 400px at 60% 10%,rgba(232,98,44,.22),transparent 60%),linear-gradient(125deg,#211e1b,#39424d 70%,#46617a)"></div>
+        <div class="proj-info"><div><span class="tag">Exterior · Envelope</span><h3>Summit Ridge Estate</h3></div><span class="loc">Completed 2023</span></div>
+      </div>
+    </div>
+    <div class="proj-more rv"><a class="btn on-dark" href="#contact">Request Full Portfolio <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">How We Work</p><h2>A process without <em>surprises</em></h2></div>
+      <p>Clear milestones, transparent pricing, and one point of contact from day one.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="n">01</span><h3>Consult</h3><p>A free on-site walkthrough. We listen first — goals, budget, constraints — and tell you honestly what's possible.</p></div>
+      <div class="step rv"><span class="n">02</span><h3>Design &amp; Bid</h3><p>Detailed scope with transparent line-item pricing and a realistic schedule. What we quote is what you pay.</p></div>
+      <div class="step rv"><span class="n">03</span><h3>Build</h3><p>Licensed crews, daily site logs, weekly walkthroughs. Your project manager is one call away — always.</p></div>
+      <div class="step rv"><span class="n">04</span><h3>Deliver</h3><p>A zero-item punch list, full warranty documentation, and a space we're proud to put our name on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap values-grid">
+    <div class="rv">
+      <p class="kicker">Safety &amp; Standards</p>
+      <h2>Elevated means <em>accountable</em></h2>
+      <p class="lead">The best firms in the world publish their standards and live by them. So do we. Every Bad Boys site runs under documented safety protocols, verified subcontractors, and third-party inspection at structural milestones.</p>
+    </div>
+    <div class="badges rv">
+      <div class="badge"><div class="t">Zero Lost-Time Incidents</div><p>Five consecutive years without a lost-time safety incident across all active sites.</p></div>
+      <div class="badge"><div class="t">OSHA 30 Supervision</div><p>Every project supervised by OSHA 30–certified leadership, with weekly toolbox talks.</p></div>
+      <div class="badge"><div class="t">Written Warranty</div><p>A 2-year workmanship warranty on every project, documented and transferable.</p></div>
+      <div class="badge"><div class="t">Verified Trade Partners</div><p>Licensed, insured, background-checked subcontractors — the same trusted crews on every job.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quotes">
+  <div class="wrap">
+    <p class="kicker center rv" style="margin-bottom:56px">What Clients Say</p>
+    <div class="quote-grid">
+      <div class="q rv"><span class="mark">“</span><p>They finished early, on budget, and the craftsmanship stops people at the door. This is what hiring true professionals feels like.</p><div class="who">The Martinez Family<small>Hillcrest Residence</small></div></div>
+      <div class="q rv"><span class="mark">“</span><p>Our build-out opened two weeks ahead of lease deadline. Communication was daily, honest, and in plain language.</p><div class="who">D. Chen<small>Main Street Retail</small></div></div>
+      <div class="q rv"><span class="mark">“</span><p>Three projects with Bad Boys over six years. Same crew, same standard, same result: flawless. We'll never call anyone else.</p><div class="who">R. &amp; A. Okafor<small>Riverside Guest Suite</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="kicker center rv" style="color:#fff">Free Estimates · Response Within 24 Hours</p>
+    <h2 class="rv">Let's build <em>yours</em></h2>
+    <p class="rv">Tell us about your project and we'll schedule a free on-site consultation this week.</p>
+    <div class="cta-actions rv">
+      <a class="btn fill" href="tel:+15555550123">Call (555) 555-0123</a>
+      <a class="btn" href="mailto:hello@badboysconstruction.com">Email the Firm <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#top"><span class="mark">B</span>Bad Boys <span style="color:var(--orange)">Construction</span></a>
+        <p>An elevated design-build construction firm. Licensed, bonded, and insured.</p>
+      </div>
+      <div><h4>Firm</h4><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Work</a></li><li><a href="#process">Process</a></li></ul></div>
+      <div><h4>Connect</h4><ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">Google Reviews</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+15555550123">(555) 555-0123</a></li><li><a href="mailto:hello@badboysconstruction.com">hello@badboysconstruction.com</a></li><li>Mon–Sat · 7am–6pm</li><li>Serving the Greater Metro Area</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Bad Boys Construction LLC. All rights reserved.</span>
+      <span>Lic. #000000 · Bonded &amp; Insured · Equal Opportunity Employer</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
